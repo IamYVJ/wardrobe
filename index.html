@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wardrobe</title>
+  <meta name="description" content="Catalogue your wardrobe. Photos and tags stay on your device.">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wardrobe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="js/store.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <p class="eyebrow">Private catalogue</p>
+    <h1>Wardrobe</h1>
+    <p class="lede">Photograph and tag what you own. Everything stays on this device.</p>
+  </header>
+
+  <nav class="views wrap" aria-label="Sections">
+    <a href="#pieces" data-view="pieces">Pieces</a>
+    <a href="#today" data-view="today">Today</a>
+    <a href="#outfits" data-view="outfits">Outfits</a>
+    <a href="#calendar" data-view="calendar">Calendar</a>
+    <a href="#trips" data-view="trips">Trips</a>
+    <a href="#stats" data-view="stats">Stats</a>
+    <a href="#settings" data-view="settings">Settings</a>
+  </nav>
+
+  <main>
+  <section id="view-pieces" class="view">
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <label class="search">
+        <span class="visually-hidden">Search</span>
+        <input id="search" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="actions">
+        <label class="sort"><span class="visually-hidden">Sort</span>
+          <select id="sort">
+            <option value="newest">Newest</option>
+            <option value="most">Most worn</option>
+            <option value="least">Least worn</option>
+            <option value="never">Never worn</option>
+            <option value="recent">Recently worn</option>
+            <option value="cpw">Cost per wear</option>
+          </select>
+        </label>
+        <button type="button" class="link" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filter<span id="filter-badge" class="badge" hidden></span></button>
+        <button type="button" class="link" id="snap">Snap</button>
+        <button type="button" class="link strong" id="add">Add</button>
+      </div>
+    </div>
+    <div id="filters" class="filters wrap" hidden></div>
+  </div>
+
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+
+    <section class="empty" id="empty" hidden>
+      <h2>Nothing here yet</h2>
+      <p>Add your first piece with a photo, or without one. Tag it by type, colour, occasion and season, then filter your wardrobe any way you like.</p>
+      <p class="empty-actions">
+        <button type="button" class="button" data-action="snap">Take a photo</button>
+        <button type="button" class="button quiet" data-action="add">Add without a photo</button>
+      </p>
+    </section>
+
+    <section class="empty" id="no-results" hidden>
+      <p>Nothing matches. <button type="button" class="link inline" id="clear-filters">Clear filters</button></p>
+    </section>
+  </div>
+  </section>
+
+  <section id="view-today" class="view wrap" hidden></section>
+  <section id="view-outfits" class="view wrap" hidden></section>
+  <section id="view-calendar" class="view wrap" hidden></section>
+  <section id="view-trips" class="view wrap" hidden></section>
+  <section id="view-stats" class="view wrap" hidden></section>
+  <section id="view-settings" class="view wrap" hidden></section>
+  </main>
+
+  <footer class="colophon wrap">
+    <p>Your photos and tags are saved in this browser only. Nothing is uploaded. Clearing site data erases them, so keep a backup.</p>
+    <p class="footer-actions">
+      <button type="button" class="link" id="export">Export backup</button>
+      <button type="button" class="link" id="import">Import backup</button>
+      <a class="link" href="#settings" id="install-link" hidden>Install app</a>
+    </p>
+    <p class="visitor-counter" hidden>
+      <span id="visitor-count" class="visitor-count">—</span> visitors
+    </p>
+  </footer>
+
+  <!-- Editor -->
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form method="dialog" id="editor-form" novalidate>
+      <header class="editor-head">
+        <button type="button" class="link" data-close>Cancel</button>
+        <h2 id="editor-title">New piece</h2>
+        <button type="submit" class="link strong" value="save">Save</button>
+      </header>
+
+      <div class="editor-body">
+        <div class="photo" id="photo">
+          <img id="photo-preview" alt="" hidden>
+          <div class="photo-empty" id="photo-empty" aria-hidden="true"></div>
+        </div>
+        <p class="photo-actions">
+          <button type="button" class="link" id="photo-camera">Take photo</button>
+          <button type="button" class="link" id="photo-upload">Choose image</button>
+          <button type="button" class="link" id="photo-remove" hidden>Remove</button>
+        </p>
+
+        <div class="suggest" id="suggest" hidden>
+          <button type="button" class="button" id="suggest-btn">Suggest tags</button>
+          <button type="button" class="button quiet" id="cutout-btn">Remove background</button>
+          <button type="button" class="link" id="cutout-undo" hidden>Restore original</button>
+        </div>
+        <p class="status" id="suggest-status" aria-live="polite"></p>
+
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="name" type="text" placeholder="e.g. Navy wool coat" autocomplete="off" maxlength="120">
+        </label>
+
+        <div id="tag-fields"></div>
+
+        <div class="field" data-field="tags">
+          <span class="field-label" id="tags-label">Other tags</span>
+          <div class="chips" id="extra-tags" aria-labelledby="tags-label"></div>
+          <input id="extra-input" type="text" placeholder="Add a tag, then press Enter" autocomplete="off" enterkeyhint="done" maxlength="40">
+        </div>
+
+        <div class="field-row">
+          <label class="field" data-field="price">
+            <span class="field-label">Price</span>
+            <span class="price-input"><span id="currency-symbol"></span><input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="Optional"></span>
+          </label>
+          <div class="field wear-field">
+            <span class="field-label">Worn</span>
+            <p class="wear-summary" id="wear-summary"></p>
+            <button type="button" class="link strong" id="wore-today">Wore today</button>
+          </div>
+        </div>
+
+        <label class="field" data-field="notes">
+          <span class="field-label">Notes</span>
+          <textarea id="notes" rows="3" placeholder="Where it's from, how it fits, care…"></textarea>
+        </label>
+
+        <p class="danger-zone" id="delete-row" hidden>
+          <button type="button" class="link danger" id="delete">Delete this piece</button>
+        </p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Choose pieces (for outfits, days and trips) -->
+  <dialog id="picker" class="sheet" aria-labelledby="picker-title">
+    <form method="dialog" class="sheet-form">
+      <header class="editor-head">
+        <button type="button" class="link" data-close>Cancel</button>
+        <h2 id="picker-title">Choose pieces</h2>
+        <button type="submit" class="link strong" value="done">Done</button>
+      </header>
+      <div class="picker-search wrap-inner">
+        <input type="search" id="picker-search" placeholder="Search pieces" autocomplete="off">
+        <p class="count" id="picker-count"></p>
+      </div>
+      <ul class="grid picker-grid" id="picker-grid"></ul>
+    </form>
+  </dialog>
+
+  <!-- Outfit, day and trip editors are built in this dialog -->
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+    <form method="dialog" class="sheet-form" id="sheet-form" novalidate>
+      <header class="editor-head">
+        <button type="button" class="link" data-close>Cancel</button>
+        <h2 id="sheet-title"></h2>
+        <button type="submit" class="link strong" id="sheet-save">Save</button>
+      </header>
+      <div class="editor-body" id="sheet-body"></div>
+    </form>
+  </dialog>
+
+  <!-- Questions that need an answer, such as before erasing -->
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+    <div class="confirm-inner">
+      <h2 id="confirm-title"></h2>
+      <div id="confirm-body"></div>
+      <div class="confirm-actions" id="confirm-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-upload" accept="image/*" hidden>
+  <input type="file" id="file-import" accept="application/json,.json" hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p class="wrap">Wardrobe needs JavaScript to save your items on this device.</p></noscript>
+  <!-- Page-view counter. Sends only the page address and browser details to GoatCounter;
+       nothing from the wardrobe itself. The service worker lets this through untouched. -->
+  <script data-goatcounter="https://yvj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

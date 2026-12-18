@@ -1,0 +1,51 @@
+{
+  "name": "Wardrobe",
+  "short_name": "Wardrobe",
+  "description": "Catalogue your wardrobe. Photos and tags stay on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#f6f3ee",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "orientation": "portrait",
+  "categories": [
+    "lifestyle",
+    "shopping"
+  ],
+  "shortcuts": [
+    {
+      "name": "Snap a piece",
+      "url": "./#pieces"
+    },
+    {
+      "name": "Calendar",
+      "url": "./#calendar"
+    }
+  ]
+}
